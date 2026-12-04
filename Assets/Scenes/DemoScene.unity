@@ -3546,7 +3546,6 @@ MonoBehaviour:
   dialogueUI: {fileID: 1923054783}
   dialogue: {fileID: 11400000, guid: b673a4fa8b9dd1b4aa7997e88ba4fd69, type: 2}
   nextDialogueAction: {fileID: 7346441467166181933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  dialogueStartClip: {fileID: 8300000, guid: 05ac30608870f9b43a818b43bde46a3f, type: 3}
 --- !u!65 &1202707975
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8290,9 +8289,6 @@ MonoBehaviour:
   - {fileID: 1194881573}
   itemManager: {fileID: 1373258754}
   rechargedMessageSent: 0
-  XrayActivateClip: {fileID: 8300000, guid: 129265a8ecf23224aacd504032802572, type: 3}
-  XrayDeactivateClip: {fileID: 8300000, guid: 0e2d9fa98f28e95418db98b29af37fa0, type: 3}
-  XrayEmptyClip: {fileID: 8300000, guid: 192f0907dd70fa8448442324af49787e, type: 3}
 --- !u!4 &2034107741
 Transform:
   m_ObjectHideFlags: 0
@@ -8441,7 +8437,7 @@ Transform:
   m_GameObject: {fileID: 2077152536}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1.093, z: 1.259}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
