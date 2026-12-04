@@ -56,8 +56,9 @@ public class CluesManager : MonoBehaviour
         clue.Description = description;
         clue.Image = defaultImage;
 
-
         clues.Add(clue);
+        CluesCanvasManager.Instance.ChangeClueCount(clues.Count);
+
         return clue;
     }
 
@@ -67,6 +68,9 @@ public class CluesManager : MonoBehaviour
         Clue clue = Instantiate(prefab, CluesCanvasManager.Instance.objectsGroup.gameObject.transform);
 
         clue.ID = NextID();
+
+        clues.Add(clue);
+        CluesCanvasManager.Instance.ChangeClueCount(clues.Count);
 
         return clue;
     }
