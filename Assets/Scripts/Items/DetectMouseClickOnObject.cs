@@ -41,7 +41,7 @@ public class DetectMouseClickOnObject : MonoBehaviour
                     itemManager.DoorKeyFound = true; //DoorKeyFound is now true, which allows GrabDoorKey() to activate
                     itemManager.FlipXrayAllow(); //XrayAllow is flipped off
                     itemManager.GrabDoorKey(); //DoorKey object is now inactive
-                    xrayManager.ShowNotification(); //Set alpha of color to 255
+                    xrayManager.ResetFade(); //Checks if fade coroutine is running, if yes, stop it.
                     xrayManager.fadeCheck = StartCoroutine(xrayManager.FadeNotificationBackground()); //Start coroutine
 
                 }
@@ -52,7 +52,7 @@ public class DetectMouseClickOnObject : MonoBehaviour
                     itemManager.BatteryFound = true; //BatteryFound is now true, which allows GrabBattery() to activate
                     itemManager.FlipXrayAllow(); //XrayAllow is flipped back on 
                     itemManager.GrabBattery(); //Battery object is now inactive
-                    xrayManager.ShowNotification(); //Set alpha of color to 255
+                    xrayManager.ResetFade(); //Checks if fade coroutine is running, if yes, stop it.
                     xrayManager.fadeCheck = StartCoroutine(xrayManager.FadeNotificationBackground()); //Start coroutine
                 }
 
