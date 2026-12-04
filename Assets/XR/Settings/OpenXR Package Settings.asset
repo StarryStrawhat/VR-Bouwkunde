@@ -13,42 +13,42 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: 2303630110853719355}
-  - {fileID: -5948992306408776294}
-  - {fileID: -3089522640111660840}
-  - {fileID: 263744726844474248}
-  - {fileID: 25445811415595562}
+  - {fileID: 6823638298275815591}
   - {fileID: 2381263068194459379}
-  - {fileID: -2686935183021521526}
-  - {fileID: 1962795006506407798}
-  - {fileID: 6589418398285559441}
-  - {fileID: -5962791545762266472}
-  - {fileID: -341173630150678582}
-  - {fileID: 8539880734883525908}
-  - {fileID: 8622271631027672991}
   - {fileID: 3387015803697768291}
-  - {fileID: 4751804576684225310}
-  - {fileID: 8462326386480738060}
-  - {fileID: -7802460053562106541}
+  - {fileID: -3089522640111660840}
   - {fileID: 5570589544742040711}
-  - {fileID: -8862248836425964626}
-  - {fileID: -2000472102278175003}
-  - {fileID: 6659194786455852438}
   - {fileID: 5911286531020888611}
-  - {fileID: 2081720004568075967}
-  - {fileID: -3467063818055924577}
+  - {fileID: -341173630150678582}
+  - {fileID: -7802460053562106541}
+  - {fileID: 8539880734883525908}
+  - {fileID: 263744726844474248}
+  - {fileID: -5962791545762266472}
+  - {fileID: -8862248836425964626}
+  - {fileID: 25445811415595562}
+  - {fileID: 3121472297901287363}
+  - {fileID: -2000472102278175003}
+  - {fileID: 8622271631027672991}
+  - {fileID: 3233992981752385370}
+  - {fileID: 6200456065876471317}
+  - {fileID: 3253208043667664215}
   - {fileID: 7213757205990465774}
   - {fileID: -1180463063088865253}
-  - {fileID: 3233992981752385370}
-  - {fileID: -4787999835197289217}
-  - {fileID: 3253208043667664215}
-  - {fileID: 6200456065876471317}
-  - {fileID: 6823638298275815591}
-  - {fileID: 4824797252426862256}
-  - {fileID: -4734994452593565271}
   - {fileID: -134494713743362986}
+  - {fileID: -4787999835197289217}
   - {fileID: 4579442481094647410}
-  - {fileID: 3121472297901287363}
+  - {fileID: 4824797252426862256}
+  - {fileID: 2081720004568075967}
+  - {fileID: -3467063818055924577}
+  - {fileID: -4734994452593565271}
+  - {fileID: 1962795006506407798}
+  - {fileID: 4751804576684225310}
+  - {fileID: -5948992306408776294}
+  - {fileID: -2686935183021521526}
+  - {fileID: 6589418398285559441}
+  - {fileID: 2303630110853719355}
+  - {fileID: 6659194786455852438}
+  - {fileID: 8462326386480738060}
   - {fileID: -5937118383851096992}
   customLoaderName: 
   m_renderMode: 1
@@ -62,7 +62,7 @@ MonoBehaviour:
   m_symmetricProjection: 0
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
-  m_hasMigratedMultiviewRenderRegionSetting: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 1
   m_foveatedRenderingApi: 1
   m_useOpenXRPredictedTime: 1
 --- !u!114 &-8960189695848395889
@@ -381,7 +381,7 @@ MonoBehaviour:
   lateLatchingDebug: 0
   optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
-  m_hasMigratedMultiviewRenderRegions: 0
+  m_hasMigratedMultiviewRenderRegions: 1
   spacewarpMotionVectorTextureFormat: 0
 --- !u!114 &-5962791545762266472
 MonoBehaviour:
@@ -696,7 +696,7 @@ MonoBehaviour:
   m_symmetricProjection: 0
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
-  m_hasMigratedMultiviewRenderRegionSetting: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 1
   m_foveatedRenderingApi: 1
   m_useOpenXRPredictedTime: 1
 --- !u!114 &-3621607923576124145
@@ -897,6 +897,28 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+--- !u!114 &-1754354744756048666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b213d3e3c7f3109449eb46a4c8ee42f0, type: 3}
+  m_Name: XrPerformanceSettingsFeature WebGL
+  m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Extensions.PerformanceSettings.XrPerformanceSettingsFeature
+  m_enabled: 0
+  nameUi: XR Performance Settings
+  version: 1.0.0
+  featureIdInternal: com.unity.openxr.feature.extension.performance_settings
+  openxrExtensionStrings: XR_EXT_performance_settings
+  company: Unity
+  priority: 0
+  targetOpenXRApiVersion: 
+  required: 0
+  customRuntimeLoaderName: 
 --- !u!114 &-1180463063088865253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1021,10 +1043,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f0ebc320a151d3408ea1e9fce54d40e, type: 3}
   m_Name: OpenXR Package Settings
   m_EditorClassIdentifier: Unity.XR.OpenXR.Editor::UnityEditor.XR.OpenXR.OpenXRPackageSettings
-  Keys: 0100000007000000
+  Keys: 01000000070000000d000000
   Values:
   - {fileID: -9030807046675618608}
   - {fileID: -3632078241455557411}
+  - {fileID: 815969348702754011}
 --- !u!114 &25445811415595562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1116,6 +1139,35 @@ MonoBehaviour:
   targetOpenXRApiVersion: 
   required: 0
   customRuntimeLoaderName: 
+--- !u!114 &815969348702754011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a1f07dc5afe854f9f12a4194aca3fb, type: 3}
+  m_Name: WebGL
+  m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
+  features:
+  - {fileID: -1754354744756048666}
+  customLoaderName: 
+  m_renderMode: 1
+  m_latencyOptimization: 0
+  m_autoColorSubmissionMode: 1
+  m_colorSubmissionModes:
+    m_List: 00000000
+  m_depthSubmissionMode: 0
+  m_spacewarpMotionVectorTextureFormat: 0
+  m_optimizeBufferDiscards: 0
+  m_symmetricProjection: 0
+  m_optimizeMultiviewRenderRegions: 0
+  m_multiviewRenderRegionsOptimizationMode: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 0
+  m_foveatedRenderingApi: 1
+  m_useOpenXRPredictedTime: 1
 --- !u!114 &1116480487899036660
 MonoBehaviour:
   m_ObjectHideFlags: 0

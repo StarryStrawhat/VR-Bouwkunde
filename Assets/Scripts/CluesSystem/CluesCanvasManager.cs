@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -17,6 +18,8 @@ public class CluesCanvasManager : MonoBehaviour, IBeginDragHandler, IEndDragHand
     public RectTransform canvasRect;
     public Image dragBtnImage;
     public Image connectBtnImage;
+
+    public TextMeshProUGUI txtClueCount;
 
     public GameObject objectsGroup;
 
@@ -42,6 +45,11 @@ public class CluesCanvasManager : MonoBehaviour, IBeginDragHandler, IEndDragHand
     public void ClickTest()
     {
         print("Hello World!");
+    }
+
+    public void ChangeClueCount(int count)
+    {
+        txtClueCount.text = $"{count} / ? clues collected.";
     }
 
     public void OnBeginDrag(PointerEventData eventData)
