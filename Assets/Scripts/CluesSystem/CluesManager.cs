@@ -61,6 +61,16 @@ public class CluesManager : MonoBehaviour
         return clue;
     }
 
+    // in case of pre-made clue. (or duplicate existing clue)
+    public Clue NewClue(Clue prefab)
+    {
+        Clue clue = Instantiate(prefab, CluesCanvasManager.Instance.objectsGroup.gameObject.transform);
+
+        clue.ID = NextID();
+
+        return clue;
+    }
+
     public void ConnectClues(Clue clue1, Clue clue2)
     {
         Instance.Connections.Add(new() { clue1 = clue1, clue2 = clue2 });
