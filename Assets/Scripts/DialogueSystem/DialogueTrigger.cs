@@ -12,7 +12,6 @@ public class DialogueTrigger : MonoBehaviour
     //Boolean die checkt of de speler geïnteract heeft met de NPC
     bool hasInteracted = false;
 
-   
     void Update()
     {
         // Checkt of de player in het veld van de dialogue zit en Spatie wordt ingedrukt
