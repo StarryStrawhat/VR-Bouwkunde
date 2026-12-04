@@ -901,6 +901,51 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.36046594, y: 15.65367, z: 42.925182}
   m_Center: {x: -0.31976703, y: 7.326835, z: -1.1942616}
+--- !u!1 &375889794
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 375889796}
+  - component: {fileID: 375889795}
+  m_Layer: 0
+  m_Name: SoundMixerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &375889795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375889794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf0b1e63e4ddb3f48a6ec6fe54418529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundMixerManager
+  audioMixer: {fileID: 24100000, guid: a164a24f8c7f6804a9b051b68017adca, type: 2}
+--- !u!4 &375889796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375889794}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &426244346 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8644370720262613924, guid: ad56dcf32f3e6ee43bd813f23ab72c43, type: 3}
@@ -2114,6 +2159,51 @@ RectTransform:
   m_AnchoredPosition: {x: 0.000061035156, y: 0}
   m_SizeDelta: {x: 0, y: -120}
   m_Pivot: {x: 1, y: 1}
+--- !u!1 &966896219
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 966896221}
+  - component: {fileID: 966896220}
+  m_Layer: 0
+  m_Name: SFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &966896220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 966896219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1587cbe6d206c7e429f142a5cf3ae975, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
+  soundFXObject: {fileID: 7689229740026144672, guid: 1f877a2754ea85c4aae21ed804eee7d1, type: 3}
+--- !u!4 &966896221
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 966896219}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.23, y: 3.54278, z: 23.64428}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &999297833
 GameObject:
   m_ObjectHideFlags: 0
@@ -3456,6 +3546,7 @@ MonoBehaviour:
   dialogueUI: {fileID: 1923054783}
   dialogue: {fileID: 11400000, guid: b673a4fa8b9dd1b4aa7997e88ba4fd69, type: 2}
   nextDialogueAction: {fileID: 7346441467166181933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  dialogueStartClip: {fileID: 8300000, guid: 05ac30608870f9b43a818b43bde46a3f, type: 3}
 --- !u!65 &1202707975
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8199,6 +8290,9 @@ MonoBehaviour:
   - {fileID: 1194881573}
   itemManager: {fileID: 1373258754}
   rechargedMessageSent: 0
+  XrayActivateClip: {fileID: 8300000, guid: 129265a8ecf23224aacd504032802572, type: 3}
+  XrayDeactivateClip: {fileID: 8300000, guid: 0e2d9fa98f28e95418db98b29af37fa0, type: 3}
+  XrayEmptyClip: {fileID: 8300000, guid: 192f0907dd70fa8448442324af49787e, type: 3}
 --- !u!4 &2034107741
 Transform:
   m_ObjectHideFlags: 0
@@ -8776,12 +8870,14 @@ SceneRoots:
   - {fileID: 1074677636}
   - {fileID: 2034107741}
   - {fileID: 1373258755}
+  - {fileID: 966896221}
+  - {fileID: 375889796}
+  - {fileID: 1300187019}
   - {fileID: 821223134}
   - {fileID: 1923054784}
   - {fileID: 1202707976}
   - {fileID: 71871701}
   - {fileID: 832506211}
   - {fileID: 1247649355}
-  - {fileID: 1300187019}
   - {fileID: 1756614950}
   - {fileID: 1580307893}
