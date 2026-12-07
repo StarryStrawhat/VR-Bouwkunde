@@ -54440,6 +54440,51 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.007838649, y: 0.02, z: 0.007932749}
   m_Center: {x: -0.0000006904592, y: -0.0058502485, z: -0.00004919979}
+--- !u!1 &1828754668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1828754670}
+  - component: {fileID: 1828754669}
+  m_Layer: 0
+  m_Name: 'SoundFXManager '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1828754669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828754668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba580bb166e488748ae4c456a5f749a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
+  soundFXObject: {fileID: 1975216674212492968, guid: 30d8c98a45952f7449f9dd226fac5645, type: 3}
+--- !u!4 &1828754670
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828754668}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.76442, y: 0.21947, z: 22.54585}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1838853803
 GameObject:
   m_ObjectHideFlags: 0
@@ -56744,10 +56789,10 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4288702744
   notifMessages:
-  - {fileID: 1936079883}
-  - {fileID: 1132931802}
-  - {fileID: 1313508361}
-  - {fileID: 1194881575}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   notifMessagesColor:
     serializedVersion: 2
     rgba: 4294967295
@@ -58275,6 +58320,7 @@ SceneRoots:
   - {fileID: 1074677636}
   - {fileID: 2034107741}
   - {fileID: 1373258755}
+  - {fileID: 1828754670}
   - {fileID: 821223134}
   - {fileID: 1923054784}
   - {fileID: 1202707976}
