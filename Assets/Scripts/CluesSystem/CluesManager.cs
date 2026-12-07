@@ -56,8 +56,22 @@ public class CluesManager : MonoBehaviour
         clue.Description = description;
         clue.Image = defaultImage;
 
+        clues.Add(clue);
+        CluesCanvasManager.Instance.ChangeClueCount(clues.Count);
+
+        return clue;
+    }
+
+    // in case of pre-made clue. (or duplicate existing clue)
+    public Clue NewClue(Clue prefab)
+    {
+        Clue clue = Instantiate(prefab, CluesCanvasManager.Instance.objectsGroup.gameObject.transform);
+
+        clue.ID = NextID();
 
         clues.Add(clue);
+        CluesCanvasManager.Instance.ChangeClueCount(clues.Count);
+
         return clue;
     }
 
