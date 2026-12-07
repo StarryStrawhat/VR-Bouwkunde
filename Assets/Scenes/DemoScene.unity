@@ -56789,10 +56789,10 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4288702744
   notifMessages:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1936079883}
+  - {fileID: 1132931802}
+  - {fileID: 1313508361}
+  - {fileID: 1194881575}
   notifMessagesColor:
     serializedVersion: 2
     rgba: 4294967295
@@ -56801,6 +56801,9 @@ MonoBehaviour:
     rgba: 16777215
   itemManager: {fileID: 1373258754}
   rechargedMessageSent: 0
+  XrayActivateClip: {fileID: 8300000, guid: 82c949890ab36d74e91fabdd51116a78, type: 3}
+  XrayDeactivateClip: {fileID: 8300000, guid: 51e67cbebc1e4fc448738daf6009fb3e, type: 3}
+  XrayEmptyClip: {fileID: 8300000, guid: 425a2096701d2da48a0dab65ae5f7882, type: 3}
 --- !u!4 &2034107741
 Transform:
   m_ObjectHideFlags: 0
