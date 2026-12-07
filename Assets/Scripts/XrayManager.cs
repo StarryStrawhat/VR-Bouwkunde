@@ -31,6 +31,12 @@ public class XrayManager : MonoBehaviour
     public ItemManager itemManager; //Referencing script for items.
     public bool rechargedMessageSent; //Bool for checking if battery recharge message was sent.
 
+    [Header("Sounds")]
+    [SerializeField] private AudioClip XrayActivateClip; //reference to activation sound
+    [SerializeField] private AudioClip XrayDeactivateClip; //reference to deactivation sound
+    [SerializeField] private AudioClip XrayEmptyClip; //reference to battery empty sound
+    private AudioSource audioSource;
+
     void Start()
     {
         XrayAllowed = true; //To make sure that the boolean is set right at start of game.
@@ -66,10 +72,21 @@ public class XrayManager : MonoBehaviour
             XrayState = !XrayState; //Flips the boolean
 
             ActivateXray(); //Toggles the xray on/off
+
+            if (XrayState == true)
+            {
+                SoundFXManager.instance.PlaySoundFXClip(XrayActivateClip, transform, 1f); //plays activation sound
+            }
+            else
+            {
+                SoundFXManager.instance.PlaySoundFXClip(XrayDeactivateClip, transform, 1f); //plays deactivation sound
+            }   
         }
+
         else //If xray isn't allowed:
         {
             notifMessages[2].GetComponent<TextMeshProUGUI>().color = notifMessagesColor; //Set message of empty batteries active.
+            SoundFXManager.instance.PlaySoundFXClip(XrayEmptyClip, transform, 1f); // Play empty sound once when battery empty and using X-ray
         }
         
 
@@ -123,7 +140,6 @@ public class XrayManager : MonoBehaviour
             {
                 Debug.Log("MESSAGE SENT GO GO GO");
             }
-
         }
         if (XrayAllowed == false) //If X-Ray is not allowed, "X-Ray ON & OFF" invisible, set "Battery EMPTY" to color that changes alpha
         {

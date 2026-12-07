@@ -2188,7 +2188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1587cbe6d206c7e429f142a5cf3ae975, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundFXManager
-  soundFXObject: {fileID: 7689229740026144672, guid: 1f877a2754ea85c4aae21ed804eee7d1, type: 3}
+  soundFXObject: {fileID: 5356820218441367903, guid: 30d8c98a45952f7449f9dd226fac5645, type: 3}
 --- !u!4 &966896221
 Transform:
   m_ObjectHideFlags: 0
@@ -8298,6 +8298,9 @@ MonoBehaviour:
     rgba: 16777215
   itemManager: {fileID: 1373258754}
   rechargedMessageSent: 0
+  XrayActivateClip: {fileID: 8300000, guid: 129265a8ecf23224aacd504032802572, type: 3}
+  XrayDeactivateClip: {fileID: 8300000, guid: 0e2d9fa98f28e95418db98b29af37fa0, type: 3}
+  XrayEmptyClip: {fileID: 8300000, guid: 192f0907dd70fa8448442324af49787e, type: 3}
 --- !u!4 &2034107741
 Transform:
   m_ObjectHideFlags: 0
