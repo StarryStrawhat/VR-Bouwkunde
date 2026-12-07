@@ -1,6 +1,11 @@
+using System;
+using System.Collections;
+using TMPro;
+using TMPro.Examples;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class XrayManager : MonoBehaviour
 {
@@ -15,51 +20,130 @@ public class XrayManager : MonoBehaviour
     public Material VisibleMaterial;
 
     [Header("Notifications")]
-    public GameObject notifBackground;
-    public GameObject[] notifMessages;
+    public GameObject notifBackground; //Background image
+    public Color32 notifBackgroundColor; //Color for the background image, will change alpha.
+    public TextMeshProUGUI[] notifMessages; //Array with the notification texts.
+    public Color32 notifMessagesColor; //Color that will change alpha for texts.
+    public Color32 notifMessagesInvis; //Color that's always alpha = 0, to make texts invisible.
+    public Coroutine fadeCheck; //Giving the fade coroutine a location so StopCoroutine() can find it.
 
     [Header("Battery Check")]
-    public ItemManager itemManager;
-    public bool rechargedMessageSent;
+    public ItemManager itemManager; //Referencing script for items.
+    public bool rechargedMessageSent; //Bool for checking if battery recharge message was sent.
 
     void Start()
     {
         XrayAllowed = true; //To make sure that the boolean is set right at start of game.
         XrayState = false; //To make sure X-Ray is off at start of game.
         rechargedMessageSent = false; //Making sure this is false at start of game.
+        notifBackgroundColor.a = 0; //Setting alpha to 0 so background is invisible.
+        notifBackground.GetComponent<Image>().color = notifBackgroundColor; //Make sure background of notification is right at start.
+        notifMessagesColor.a = 0; //Setting alpha to 0 so messages are invisible.
 
-        notifBackground.SetActive(false); //Make sure notification background is inactive at start
-        foreach (GameObject notifMessage in notifMessages) //Make sure each notification message is inactive at start
+        foreach (TextMeshProUGUI notifMessage in notifMessages)
         {
-            notifMessage.SetActive(false); 
+            notifMessage.color = notifMessagesColor; //Make sure each notification message is invisible at start.
         }
     }
-    
-    //Dit is de functie die de XrayState boolean flipped wanneer input wordt waargenomen.
+
+    private void Update()
+    {
+        notifBackground.GetComponent<Image>().color = notifBackgroundColor; //Constantly set the color of the background image to notifBackgroundColor so the alpha is updated.
+
+        
+    }
+
+    //This is the function that flips the XrayState boolean when an input is detected.
     public void OnXrayToggle(InputAction.CallbackContext context)
     {
+        if (!context.started) //If this isn't the first time you get a signal, stop immidiately. With 1 key input you send more than 1 signal.
+            return; //To make sure you toggle the xray once, it stops if it's not the first signal from the input.
+
+        ResetFade(); //Checks if fade coroutine is running, if yes, stop it.
+
         if (XrayAllowed == true) //Checks if the Xray is allowed to be use, this is true before finding Door Key & after finding Battery.
-        {
-            //Als dit niet de eerste keer is dat je signaal binnenkrijgt dan stopt ie meteen.
-            //Met 1 key input geef je vaak meer dan 1 input signal. 
-            //Om ervoor te zorgen dat je maar 1x de xray toggled stopt die als het niet de eerste input is.
-            if (!context.started)
-                return;
-            //Dit flipped de boolean.
-            XrayState = !XrayState;
+        {   
+            XrayState = !XrayState; //Flips the boolean
 
-            
-            
-
-            //Toggled de xray aan/uit.
-            ActivateXray();
+            ActivateXray(); //Toggles the xray on/off
         }
-        else
+        else //If xray isn't allowed:
         {
-            Debug.Log("X-Ray ILLEGAL ILLEGAL ILLAGEL"); //To check if it's indeed turned off.
-            notifMessages[2].SetActive(true);
+            notifMessages[2].GetComponent<TextMeshProUGUI>().color = notifMessagesColor; //Set message of empty batteries active.
         }
-        ShowNotification();
+        
+
+        //StartCoroutine(FadeMessages()); //Start to fade out notification text
+        fadeCheck = StartCoroutine(FadeNotificationBackground()); //Start to fade out notification background
+    }
+
+    public IEnumerator FadeNotificationBackground() //Called in a coroutine so it happens alongside everything else.
+    {
+        Debug.Log("Coroutine Background STARTED");
+        for (notifBackgroundColor.a = 255; notifBackgroundColor.a >= 0; notifBackgroundColor.a -= 5) //Set alpha to 255, it will decrease by 5 until it hits 0.
+        {
+            notifMessagesColor.a = notifBackgroundColor.a;
+            if (notifBackgroundColor.a > 250) //If alpha is greater than 0.98, wait longer before looping, this is to make sure the notification stays for a few seconds.
+            {
+                Debug.Log("Background:" + notifBackgroundColor.a); //Checking current value.
+                ShowNotification();
+                yield return new WaitForSecondsRealtime(3f); //Wait 3 seconds before looping
+            }
+            else
+            {
+                Debug.Log("Background:" + notifBackgroundColor.a); //Checking current value.
+                ShowNotification();
+                yield return new WaitForSecondsRealtime(0.1f); //Wait 0.5 seconds before looping.
+            }
+
+            if (notifBackgroundColor.a == 0)
+            {
+                if (itemManager.BatteryFound == true)
+                {
+                    rechargedMessageSent = true;
+                }
+                break; //stop the forloop
+            }
+                
+        }
+    }
+
+    public void ShowNotification()
+    {
+        if (XrayState == true) //If X-Ray is on, make "X-Ray OFF" invisible, set "X-Ray ON" to color that changes alpha
+        {
+            notifMessages[1].color = notifMessagesInvis;
+            notifMessages[0].color = notifMessagesColor;
+        }
+        if (XrayState == false && XrayAllowed == true && itemManager.BatteryFound == false || XrayState == false && rechargedMessageSent == true) //If X-Ray is off, make "X-Ray ON" invisible, set "X-Ray OFF" to color that changes alpha
+        {                                               //Also only if X-Ray is allowed
+            notifMessages[0].color = notifMessagesInvis;
+            notifMessages[1].color = notifMessagesColor; //THIS NEEDS A CHANGE, ATM THIS TRIGGERS AFTER BATTERY RECHARGE AAAGGHHH
+            if (rechargedMessageSent == true)
+            {
+                Debug.Log("MESSAGE SENT GO GO GO");
+            }
+
+        }
+        if (XrayAllowed == false) //If X-Ray is not allowed, "X-Ray ON & OFF" invisible, set "Battery EMPTY" to color that changes alpha
+        {
+            notifMessages[2].color = notifMessagesColor;
+            notifMessages[1].color = notifMessagesInvis;
+            notifMessages[0].color = notifMessagesInvis;
+        }
+        if (itemManager.BatteryFound == true && rechargedMessageSent == false) //If battery found, set "Battery FOUND" to color that changes alpha
+        {                                                                      //Also only if recharged message has NOT been sent, flip boolean
+            notifMessages[3].color = notifMessagesColor;
+            notifMessages[2].color = notifMessagesInvis;
+        }
+    }
+
+    public void ResetFade()
+    {
+        if (fadeCheck != null) //Checks if fadeCheck is running
+        {
+            StopCoroutine(fadeCheck); //Stops the fade coroutine
+        }
     }
 
     public void ActivateXray()
@@ -67,7 +151,6 @@ public class XrayManager : MonoBehaviour
         //X-Ray 2.0: 1 Object, wisselt het materiaal van het Object om zodat die doorzichtig wordt.
         //Wisselt het materiaal om.
         SwapMaterial();
-
     }
 
     //X-Ray 2.0
@@ -92,33 +175,4 @@ public class XrayManager : MonoBehaviour
             }
         }
     }
-
-    public void ShowNotification() //Sets the notification background & messages active
-    {
-        notifBackground.SetActive(true); //Background active
-
-        if (XrayState == true)
-        {
-            notifMessages[1].SetActive(false); //If X-Ray is on, remove message
-            notifMessages[0].SetActive(true); //If X-Ray is on, show message
-            notifMessages[3].SetActive(false); //If X-Ray is off, remove message
-        }
-        if (XrayState == false)
-        {
-            notifMessages[0].SetActive(false); //If X-Ray is off, remove message
-            notifMessages[1].SetActive(true); //If X-Ray is off, show message
-        }
-        if (XrayAllowed == false)
-        {
-            notifMessages[2].SetActive(true); //If X-Ray is disabled, show message "Battery empty"
-            Debug.Log("JUST CHECKING SMTH DONT MIND ME");
-            notifMessages[0].SetActive(false); //If X-Ray is disabled, remove message "X-Ray On"
-            notifMessages[1].SetActive(false); //If X-Ray is disabled, remove message "X-Ray Off"
-        }
-        if (itemManager.BatteryFound == true)
-        {
-            notifMessages[3].SetActive(false); //If Battery was found, remove message on input.
-        }
-    }
-
 }

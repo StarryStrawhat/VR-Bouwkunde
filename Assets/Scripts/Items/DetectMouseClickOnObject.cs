@@ -41,7 +41,9 @@ public class DetectMouseClickOnObject : MonoBehaviour
                     itemManager.DoorKeyFound = true; //DoorKeyFound is now true, which allows GrabDoorKey() to activate
                     itemManager.FlipXrayAllow(); //XrayAllow is flipped off
                     itemManager.GrabDoorKey(); //DoorKey object is now inactive
-                    xrayManager.ShowNotification(); //Show message "Battery empty" & Delete messages "X-Ray on/off"
+                    xrayManager.ResetFade(); //Checks if fade coroutine is running, if yes, stop it.
+                    xrayManager.fadeCheck = StartCoroutine(xrayManager.FadeNotificationBackground()); //Start coroutine
+
                 }
 
                 if (raycastHit.transform.name == "BatteryTest" && itemManager.DoorKeyFound == true)
@@ -50,9 +52,8 @@ public class DetectMouseClickOnObject : MonoBehaviour
                     itemManager.BatteryFound = true; //BatteryFound is now true, which allows GrabBattery() to activate
                     itemManager.FlipXrayAllow(); //XrayAllow is flipped back on 
                     itemManager.GrabBattery(); //Battery object is now inactive
-                    xrayManager.notifMessages[2].SetActive(false); //Delete message "Battery Empty..."
-                    xrayManager.notifMessages[3].SetActive(true); //Show message "Battery Recharged!"
-
+                    xrayManager.ResetFade(); //Checks if fade coroutine is running, if yes, stop it.
+                    xrayManager.fadeCheck = StartCoroutine(xrayManager.FadeNotificationBackground()); //Start coroutine
                 }
 
                 // Template for future items:
