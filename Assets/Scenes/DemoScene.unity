@@ -44708,6 +44708,7 @@ GameObject:
   - component: {fileID: 1051475620}
   - component: {fileID: 1051475619}
   - component: {fileID: 1051475618}
+  - component: {fileID: 1051475622}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -44843,6 +44844,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1051475616}
   m_CullTransparentMesh: 1
+--- !u!114 &1051475622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051475616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d4bc6581e2dba4cace78eedfada8ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  from: {fileID: 1620718504}
+  distance: 1.5
 --- !u!1 &1055809176
 GameObject:
   m_ObjectHideFlags: 0
@@ -46828,6 +46843,7 @@ GameObject:
   - component: {fileID: 1261594706}
   - component: {fileID: 1261594705}
   - component: {fileID: 1261594709}
+  - component: {fileID: 1261594710}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -46963,6 +46979,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GainClue
   cluePrefab: {fileID: 857617738588055697, guid: a65ba5befc3313b4a8bee89994a02cd2, type: 3}
   HideAfterTrigger: {fileID: 313619238}
+--- !u!114 &1261594710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261594704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d4bc6581e2dba4cace78eedfada8ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisableBtnWhenFar
+  from: {fileID: 1620718504}
+  distance: 1.5
 --- !u!65 &1269843410
 BoxCollider:
   m_ObjectHideFlags: 0
