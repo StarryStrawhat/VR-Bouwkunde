@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,18 +7,18 @@ public class DetectMouseClickOnObject : MonoBehaviour
     public ItemManager itemManager; //ItemManager script, used to reference booleans/functions from there.
     public XrayManager xrayManager; //XrayManager script, used to reference notifications.
     private float length = 2f; //To extend length of OnDrawGizmo DrawRay
-    Vector3 center = new Vector3 (Screen.width / 2, Screen.height / 2, 0); //The point from which the ray is cast inside the camera.
+    Vector3 center = new Vector3(Screen.width / 2, Screen.height / 2, 0); //The point from which the ray is cast inside the camera.
 
     public void ClickItem(InputAction.CallbackContext context)
     {
-       if (!context.started) //Als dit niet de eerste keer is dat je signaal binnenkrijgt dan stopt ie meteen.
+        if (!context.started) //Als dit niet de eerste keer is dat je signaal binnenkrijgt dan stopt ie meteen.
             return;         //Met 1 key input geef je vaak meer dan 1 input signal.
                             //Om ervoor te zorgen dat je maar 1x de xray toggled stopt die als het niet de eerste input is.
 
         //This ray is using the center point of the camera to be cast, originally this was supposed to use mouse position but that didn't work.
         //When using mouse position the ray would be stock on the bottom left corner of the camera, this was tested using OnDrawGizmos.
         Ray searchingItem = myCamera.ScreenPointToRay(center);
-        
+
         //Returns information of object hit by ray.
         RaycastHit raycastHit;
 
@@ -41,7 +40,9 @@ public class DetectMouseClickOnObject : MonoBehaviour
                     itemManager.DoorKeyFound = true; //DoorKeyFound is now true, which allows GrabDoorKey() to activate
                     itemManager.FlipXrayAllow(); //XrayAllow is flipped off
                     itemManager.GrabDoorKey(); //DoorKey object is now inactive
-                    xrayManager.ShowNotification(); //Show message "Battery empty" & Delete messages "X-Ray on/off"
+                    xrayManager.ResetFade(); //Checks if fade coroutine is running, if yes, stop it.
+                    xrayManager.fadeCheck = StartCoroutine(xrayManager.FadeNotificationBackground()); //Start coroutine
+
                 }
 
                 if (raycastHit.transform.name == "BatteryTest" && itemManager.DoorKeyFound == true)
@@ -50,10 +51,12 @@ public class DetectMouseClickOnObject : MonoBehaviour
                     itemManager.BatteryFound = true; //BatteryFound is now true, which allows GrabBattery() to activate
                     itemManager.FlipXrayAllow(); //XrayAllow is flipped back on 
                     itemManager.GrabBattery(); //Battery object is now inactive
-                    //xrayManager.notifMessages[2].SetActive(false); //Delete message "Battery Empty..."
-                    //xrayManager.notifMessages[3].SetActive(true); //Show message "Battery Recharged!"
-
+                    xrayManager.ResetFade(); //Checks if fade coroutine is running, if yes, stop it.
+                    xrayManager.fadeCheck = StartCoroutine(xrayManager.FadeNotificationBackground()); //Start coroutine
                 }
+
+
+
 
                 // Template for future items:
                 //if (raycastHit.transform.name == "[ITEMNAME]")
@@ -61,14 +64,22 @@ public class DetectMouseClickOnObject : MonoBehaviour
                 //    itemManager.[ITEMNAME]Found = true //[ITEMNAME]Found is now true, which allows Grab[ITEMNAME]() to activate
                 //    itemManager.Grab[ITEMNAME](); //[ITEMNAME] is now inactive
                 //}
-            }
-            else
+            } else
             {
                 Debug.Log("Looking for item...."); //Return this if you don't hit an item.
             }
 
-        }
-        else
+            // Click on Clue 3 (TEMP)
+            if (raycastHit.transform.name == "Test Cube 3")
+            {
+                //print("hit test cube");
+                if (raycastHit.transform.gameObject.TryGetComponent(out GainClue gc))
+                {
+                    gc.ClueTriggered();
+                }
+            }
+
+        } else
         {
             //Don't hit anything? Do nothing.
             Debug.Log("We don't hit anything");
@@ -83,5 +94,4 @@ public class DetectMouseClickOnObject : MonoBehaviour
         Gizmos.color = Color.yellow; //Set color of Gizmo
         Gizmos.DrawRay(testRay.origin, testRay.direction * length); //Draw a ray on the same points as testRay
     }
-
 }
