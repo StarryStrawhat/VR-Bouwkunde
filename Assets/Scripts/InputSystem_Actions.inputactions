@@ -547,6 +547,28 @@
                 },
                 {
                     "name": "",
+                    "id": "29eff20c-d319-4b30-bc96-47895c81926d",
+                    "path": "<QuestProTouchController>{LeftHand}/primaryButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";XR",
+                    "action": "XrayToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "530a238b-aebb-40f9-a395-480212b9267f",
+                    "path": "<OculusTouchController>{LeftHand}/primaryButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";XR",
+                    "action": "XrayToggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "f71e1cbf-b7ef-447d-bc7d-5bd7333e9327",
                     "path": "<Keyboard>/f",
                     "interactions": "",
@@ -596,6 +618,17 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
+                    "action": "SwitchLight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "41a24c14-cad0-45b6-98a1-8bfbba811ec9",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
                     "action": "SwitchLight",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -1083,6 +1116,39 @@
                 },
                 {
                     "name": "",
+                    "id": "a27e6044-801c-4e1f-8153-71b11a9a24a1",
+                    "path": "<QuestProTouchController>{RightHand}/{TriggerButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";XR",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b3e3104d-6351-4b66-ba20-0df075cd22a4",
+                    "path": "<OculusTouchController>{RightHand}/{TriggerButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";XR",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "01739e42-0eb7-42ff-a974-744b940a1357",
+                    "path": "<QuestTouchPlusController>{RightHand}/{TriggerButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";XR",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "38c99815-14ea-4617-8627-164d27641299",
                     "path": "<Mouse>/scroll",
                     "interactions": "",
@@ -1150,7 +1216,29 @@
                 {
                     "name": "",
                     "id": "15aa05f9-c82f-4c0a-955e-283e4ea2c0ee",
-                    "path": "",
+                    "path": "<OculusTouchController>{LeftHand}/{TriggerButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";XR",
+                    "action": "NextDialogue",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "07ce2f63-88ea-43c2-8e30-59e03be2d2d3",
+                    "path": "<QuestProTouchController>{LeftHand}/{TriggerButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";XR",
+                    "action": "NextDialogue",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a724b79c-f0cf-47bb-9013-d4b366d29967",
+                    "path": "<QuestTouchPlusController>{LeftHand}/{TriggerButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": ";XR",
