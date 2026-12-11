@@ -69,11 +69,12 @@ public class DetectMouseClickOnObject : MonoBehaviour
                 Debug.Log("Looking for item...."); //Return this if you don't hit an item.
             }
 
-            // Click on Clue 3 (TEMP)
+            // This can be edited later
+            // check if the ray hits the object
             if (raycastHit.transform.name == "Test Cube 3")
             {
-                //print("hit test cube");
-                if (raycastHit.transform.gameObject.TryGetComponent(out GainClue gc))
+                // if the hit was close enough and try to get the GainClue
+                if (raycastHit.distance < 2 && raycastHit.transform.gameObject.TryGetComponent(out GainClue gc))
                 {
                     gc.ClueTriggered();
                 }
