@@ -125,6 +125,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "SwitchLight",
+                    "type": "Button",
+                    "id": "f144988f-fe93-4dda-acc5-62d644b24978",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -576,6 +586,17 @@
                     "processors": "",
                     "groups": ";XR",
                     "action": "ClickItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "13e4ed3c-e806-447d-abbe-7989a3ba1746",
+                    "path": "<Keyboard>/b",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "SwitchLight",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
