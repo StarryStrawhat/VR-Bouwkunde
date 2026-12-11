@@ -44856,8 +44856,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1d4bc6581e2dba4cace78eedfada8ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  from: {fileID: 1620718504}
-  distance: 1.5
+  OtherObject: {fileID: 1620718504}
+  DistanceToDisable: 1.5
 --- !u!1 &1055809176
 GameObject:
   m_ObjectHideFlags: 0
@@ -46991,8 +46991,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1d4bc6581e2dba4cace78eedfada8ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisableBtnWhenFar
-  from: {fileID: 1620718504}
-  distance: 1.5
+  OtherObject: {fileID: 1620718504}
+  DistanceToDisable: 1.5
 --- !u!65 &1269843410
 BoxCollider:
   m_ObjectHideFlags: 0
