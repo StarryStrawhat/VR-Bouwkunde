@@ -47144,7 +47144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueUI: {fileID: 1923054783}
   dialogue: {fileID: 11400000, guid: b673a4fa8b9dd1b4aa7997e88ba4fd69, type: 2}
-  nextDialogueAction: {fileID: 7346441467166181933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  nextDialogueAction: {fileID: -2552098138124252946, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!65 &1202707975
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -48849,12 +48849,11 @@ Transform:
   m_GameObject: {fileID: 1441197614}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.9316, y: 0.26879996, z: 17.3682}
+  m_LocalPosition: {x: 7.9316, y: 0.2687999, z: 17.3682}
   m_LocalScale: {x: 0.6, y: 0.93, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1620718509}
-  - {fileID: 1682998912}
   - {fileID: 1911606185}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -48912,7 +48911,7 @@ CharacterController:
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!54 &1441197619
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -48957,7 +48956,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 0.4, y: 0.7003872, z: 0.7}
   m_Center: {x: -0.10864258, y: 0.17723922, z: 0}
@@ -48968,7 +48967,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441197614}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
@@ -48986,22 +48985,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_ActionEvents:
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Movement2, Assembly-CSharp
-        m_MethodName: MovePlayer
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
-    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
@@ -49052,10 +49035,6 @@ MonoBehaviour:
     m_ActionName: 'Player/XrayToggle[/Keyboard/x]'
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: c95b2375-e6d9-4b88-9c4c-c5e76515df4b
-    m_ActionName: 'UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls: []
     m_ActionId: 7607c7b6-cd76-4816-beef-bd0341cfe950
     m_ActionName: 'UI/Submit[/Keyboard/enter]'
   - m_PersistentCalls:
@@ -49092,10 +49071,6 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: 65f2fd6e-e1f5-4cd8-874f-d0b58c98cbc4
-    m_ActionName: 'UI/NextDialogue[/Keyboard/space]'
-  - m_PersistentCalls:
-      m_Calls: []
     m_ActionId: 23956a16-87d7-4e61-8add-f71f1f0f2cba
     m_ActionName: 'Player/ClueLogToggle[/Keyboard/f]'
   - m_PersistentCalls:
@@ -49130,6 +49105,30 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: f144988f-fe93-4dda-acc5-62d644b24978
     m_ActionName: 'Player/SwitchLight[/Keyboard/b]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1202707974}
+        m_TargetAssemblyTypeName: DialogueTrigger, Assembly-CSharp
+        m_MethodName: TriggerDialogue
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 79e32589-3ffe-445e-a08f-6acef7bd7d07
+    m_ActionName: 'Player/NextDialogue[/Keyboard/space]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c95b2375-e6d9-4b88-9c4c-c5e76515df4b
+    m_ActionName: 'UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6744c209-f4b5-4d95-b472-97501403bf7c
+    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -49142,7 +49141,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441197614}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43a321c89c775858cbfca6d3e03bef44, type: 3}
   m_Name: 
@@ -49155,7 +49154,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441197614}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6b220a243a898a541913b2bb255cedd6, type: 3}
   m_Name: 
@@ -49170,7 +49169,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441197614}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 457ee4a05f73e49448cfcede5ff52be7, type: 3}
   m_Name: 
@@ -49196,7 +49195,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441197614}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbcf119a7191c9508a7b5a304fc5d6ff, type: 3}
   m_Name: 
@@ -49829,22 +49828,6 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Movement2, Assembly-CSharp
-        m_MethodName: MovePlayer
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
-    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
       m_Calls: []
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta]'
@@ -49934,10 +49917,6 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls: []
-    m_ActionId: 65f2fd6e-e1f5-4cd8-874f-d0b58c98cbc4
-    m_ActionName: 'UI/NextDialogue[/Keyboard/space]'
-  - m_PersistentCalls:
-      m_Calls: []
     m_ActionId: 23956a16-87d7-4e61-8add-f71f1f0f2cba
     m_ActionName: 'Player/ClueLogToggle[/Keyboard/f]'
   - m_PersistentCalls:
@@ -49972,6 +49951,26 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: f144988f-fe93-4dda-acc5-62d644b24978
     m_ActionName: 'Player/SwitchLight[/Keyboard/b]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1202707974}
+        m_TargetAssemblyTypeName: DialogueTrigger, Assembly-CSharp
+        m_MethodName: TriggerDialogue
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 79e32589-3ffe-445e-a08f-6acef7bd7d07
+    m_ActionName: 'Player/NextDialogue[/Keyboard/space]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6744c209-f4b5-4d95-b472-97501403bf7c
+    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -50000,10 +49999,11 @@ Transform:
   m_GameObject: {fileID: 1620718504}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.8859997, y: 0.84000003, z: 3.0530005}
+  m_LocalPosition: {x: -1.8859997, y: 0.8400001, z: 3.0530005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1682998912}
   - {fileID: 744741203}
   - {fileID: 1301555112}
   m_Father: {fileID: 1441197615}
@@ -50303,15 +50303,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1682998911}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.1176, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.8859997, y: 0.27759993, z: -3.0530005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1339181419}
   - {fileID: 1542716084}
   - {fileID: 239907682}
-  m_Father: {fileID: 1441197615}
+  m_Father: {fileID: 1620718509}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1684440817
 BoxCollider:
@@ -56275,7 +56275,7 @@ MonoBehaviour:
   dialogueBox: {fileID: 1471989455}
   Interactable: {fileID: 1869337215}
   textLabel: {fileID: 603311948}
-  nextDialogueAction: {fileID: 7346441467166181933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  nextDialogueAction: {fileID: -2552098138124252946, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   dialogueTrigger: {fileID: 1202707973}
   StartText: {fileID: 1869337215}
 --- !u!224 &1923054784
