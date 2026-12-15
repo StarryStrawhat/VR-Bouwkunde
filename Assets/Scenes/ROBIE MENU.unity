@@ -2074,7 +2074,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -1.844, y: -0.186}
-  m_SizeDelta: {x: 1.5, y: 0.7}
+  m_SizeDelta: {x: 1.33, y: 0.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &507534548
 MonoBehaviour:
@@ -2167,11 +2167,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 507534546}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc57e5ac73b487b7c82410f8e91a9406, type: 3}
+  m_Script: {fileID: 11500000, guid: bbcf10a1c97d11c60958ee6a7e8e4695, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScale: 1.2
-  animationTime: 0.12
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
+  hoverScale: 1.4
+  animationTime: 0.15
 --- !u!1 &537195101 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2520968863284467151, guid: ad56dcf32f3e6ee43bd813f23ab72c43, type: 3}
@@ -3393,7 +3393,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -1.838, y: 0.296}
-  m_SizeDelta: {x: 1.5, y: 0.7}
+  m_SizeDelta: {x: 0.83, y: 0.45}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &968802722
 MonoBehaviour:
@@ -3498,11 +3498,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 968802720}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc57e5ac73b487b7c82410f8e91a9406, type: 3}
+  m_Script: {fileID: 11500000, guid: bbcf10a1c97d11c60958ee6a7e8e4695, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScale: 1.2
-  animationTime: 0.12
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
+  hoverScale: 1.4
+  animationTime: 0.15
 --- !u!4 &990243400 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 63aac69ab49424c4c9395601f9681fa5, type: 3}
@@ -3673,7 +3673,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -1.852, y: -0.635}
-  m_SizeDelta: {x: 1.5, y: 0.7}
+  m_SizeDelta: {x: 0.87, y: 0.44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1076901054
 MonoBehaviour:
@@ -3766,11 +3766,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1076901052}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc57e5ac73b487b7c82410f8e91a9406, type: 3}
+  m_Script: {fileID: 11500000, guid: bbcf10a1c97d11c60958ee6a7e8e4695, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScale: 1.2
-  animationTime: 0.12
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHover
+  hoverScale: 1.4
+  animationTime: 0.15
 --- !u!1 &1100290444
 GameObject:
   m_ObjectHideFlags: 0
@@ -11448,7 +11448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1984229470
 Transform:
   m_ObjectHideFlags: 0
