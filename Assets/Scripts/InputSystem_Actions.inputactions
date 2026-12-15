@@ -581,7 +581,7 @@
                 {
                     "name": "",
                     "id": "542738d2-497b-4d0d-910e-16ac9adf1907",
-                    "path": "<QuestTouchPlusController>{RightHand}/primaryButton",
+                    "path": "<QuestTouchPlusController>{LeftHand}/secondaryButton",
                     "interactions": "",
                     "processors": "",
                     "groups": ";XR",
@@ -625,10 +625,10 @@
                 {
                     "name": "",
                     "id": "41a24c14-cad0-45b6-98a1-8bfbba811ec9",
-                    "path": "",
+                    "path": "<QuestTouchPlusController>{RightHand}/primaryButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";XR",
                     "action": "SwitchLight",
                     "isComposite": false,
                     "isPartOfComposite": false
