@@ -46921,7 +46921,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueUI: {fileID: 1923054783}
   dialogue: {fileID: 11400000, guid: b673a4fa8b9dd1b4aa7997e88ba4fd69, type: 2}
-  nextDialogueAction: {fileID: 7346441467166181933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  nextDialogueAction: {fileID: 8346542464161469422, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!65 &1202707975
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -49096,11 +49096,19 @@ MonoBehaviour:
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 65f2fd6e-e1f5-4cd8-874f-d0b58c98cbc4
-    m_ActionName: 'UI/NextDialogue[/Keyboard/space]'
-  - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1300187018}
+        m_TargetAssemblyTypeName: ClueToggle, Assembly-CSharp
+        m_MethodName: ClueToggleInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 23956a16-87d7-4e61-8add-f71f1f0f2cba
     m_ActionName: 'Player/ClueLogToggle[/Keyboard/f]'
   - m_PersistentCalls:
@@ -49135,6 +49143,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: f144988f-fe93-4dda-acc5-62d644b24978
     m_ActionName: 'Player/SwitchLight[/Keyboard/b]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1202707974}
+        m_TargetAssemblyTypeName: DialogueTrigger, Assembly-CSharp
+        m_MethodName: TriggerDialogue
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 3028e650-5708-4d02-9f0b-60618209f0be
+    m_ActionName: 'Player/NextDialogue[/Keyboard/space]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -55339,7 +55363,7 @@ MonoBehaviour:
   dialogueBox: {fileID: 1471989455}
   Interactable: {fileID: 1869337215}
   textLabel: {fileID: 603311948}
-  nextDialogueAction: {fileID: 7346441467166181933, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  nextDialogueAction: {fileID: 8346542464161469422, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   dialogueTrigger: {fileID: 1202707973}
   StartText: {fileID: 1869337215}
 --- !u!224 &1923054784

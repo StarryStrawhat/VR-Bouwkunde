@@ -39,8 +39,15 @@ public class ClueToggle : MonoBehaviour
 
     void Update()
     {
-        //checkt of de cluetoggle input knop wordt ingedrukt en of je de clue boekje nog niet open hebt staan.
-        if (ClueLogToggle.action.WasPressedThisFrame() && !ToggleClue && !ClueLogVisible)
+
+    }
+
+    public void ClueToggleInput(InputAction.CallbackContext context)
+    {
+        if (!context.started) //If this isn't the first time you get a signal, stop immidiately. With 1 key input you send more than 1 signal.
+            return; //To make sure you toggle the xray once, it stops if it's not the first signal from the input.
+
+        if (!ToggleClue && !ClueLogVisible)
         {
             Debug.Log("Toggle triggered");
             //onvergrendeld de muis
@@ -56,7 +63,7 @@ public class ClueToggle : MonoBehaviour
             ClueCamera.FreezeCam();
         }
         //checkt of de cluetoggle input wordt ingedrukt en of die actief is
-        else if (ClueLogToggle.action.WasPressedThisFrame() && ToggleClue && ClueLogVisible)
+        else if (ToggleClue && ClueLogVisible)
         {
             Debug.Log("Toggle triggered");
             //vergrendeld de muis

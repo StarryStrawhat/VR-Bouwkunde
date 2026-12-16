@@ -15,9 +15,17 @@ public class DialogueTrigger : MonoBehaviour
    
     void Update()
     {
-        // Checkt of de player in het veld van de dialogue zit en Spatie wordt ingedrukt
-        if (player_detection && !hasInteracted && nextDialogueAction.action.WasPressedThisFrame())
+ 
+    }
+
+    public void TriggerDialogue(InputAction.CallbackContext context)
+    {
+        if (!context.started) //If this isn't the first time you get a signal, stop immidiately. With 1 key input you send more than 1 signal.
+            return; //To make sure you toggle the xray once, it stops if it's not the first signal from the input.
+
+        if (player_detection && !hasInteracted)
         {
+            Debug.Log("NEXTDIALOGUE ACTION PRESSED");
             //Regelt dat er met de NPC is geïnteract
             hasInteracted = true;
             //Vertoont de dialogue
