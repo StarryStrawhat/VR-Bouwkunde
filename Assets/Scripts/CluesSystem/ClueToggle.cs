@@ -4,18 +4,13 @@ using UnityEngine.InputSystem;
 
 public class ClueToggle : MonoBehaviour
 {
-    //Called de ClueLogToggle action uit de input system en zorgt dat je kunt referencen in je script 
-    public InputActionReference ClueLogToggle;
-    //Called de bookSystem en zorgt dat je kunt referencen in je script 
-    public GameObject bookSystem;
-    //reference naar de movement en bruikbaar maken in eigen script
-    public Movement2 movement;
-    //Refrence naar de camera en bruikbaar maken in eigen script
-    public FirstPersonCamera ClueCamera;
-    //Een Boolean die regelt of de toggle aan of uit staat
-    bool ToggleClue = false;
-    //boolean of de clue book zichtbaar is of niet
-    bool ClueLogVisible = false;
+    public InputActionReference ClueLogToggle; //Called de ClueLogToggle action uit de input system en zorgt dat je kunt referencen in je script 
+    public GameObject bookSystem; //Called de bookSystem en zorgt dat je kunt referencen in je script 
+    public Movement2 movement; //reference naar de movement en bruikbaar maken in eigen script
+    public FirstPersonCamera ClueCamera; //Refrence naar de camera en bruikbaar maken in eigen script
+
+    bool ToggleClue = false; //Een Boolean die regelt of de toggle aan of uit staat
+    bool ClueLogVisible = false; //boolean of de clue book zichtbaar is of niet
 
     //verstopt de clue book als het spel start
     private void Start()
